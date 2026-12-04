@@ -1,0 +1,126 @@
+{
+  "assignment": "ML-10",
+  "dataset": "30k starter slice",
+  "primary": "Logistic Regression",
+  "seed": 42,
+  "features": [
+    "log1p_impressions_prev_30d",
+    "log1p_clicks_prev_30d",
+    "log1p_sessions_prev_30d"
+  ],
+  "n_test": 7115,
+  "test_clients": 8,
+  "client_overlap": 0,
+  "split_fingerprint": "ef208a38458e7351097d560ba186651fd9afbfe40375b67e0efdc17a0f903db9",
+  "metrics": [
+    {
+      "method": "Random expectation (base rate)",
+      "n_test": 7115,
+      "precision@10": 0.516514406184118,
+      "precision@50": 0.516514406184118,
+      "average_precision": 0.516514406184118,
+      "roc_auc": 0.5,
+      "delta_P@50_vs_rule": 0.19651440618411803
+    },
+    {
+      "method": "ML-07 frozen rule",
+      "n_test": 7115,
+      "precision@10": 0.3,
+      "precision@50": 0.32,
+      "average_precision": 0.5119336189300366,
+      "roc_auc": 0.4927180430311659,
+      "delta_P@50_vs_rule": 0.0
+    },
+    {
+      "method": "Logistic Regression",
+      "n_test": 7115,
+      "precision@10": 0.8,
+      "precision@50": 0.7,
+      "average_precision": 0.5965103281570617,
+      "roc_auc": 0.6137051890523652,
+      "delta_P@50_vs_rule": 0.37999999999999995
+    },
+    {
+      "method": "Random Forest",
+      "n_test": 7115,
+      "precision@10": 1.0,
+      "precision@50": 0.72,
+      "average_precision": 0.6088694137848578,
+      "roc_auc": 0.6370852317671254,
+      "delta_P@50_vs_rule": 0.39999999999999997
+    }
+  ],
+  "review_budget": 50,
+  "reason_counts": [
+    {
+      "reason_code": "LOW_PRIOR_CTR",
+      "suggested_action": "Inspect snippet and intent alignment",
+      "n": 36
+    },
+    {
+      "reason_code": "STALE_VISIBLE",
+      "suggested_action": "Audit freshness and factual accuracy",
+      "n": 14
+    }
+  ],
+  "freshness_summary": [
+    {
+      "freshness": "0\u201330",
+      "n": 5799,
+      "declines": 3049,
+      "rate_reportable": 0.5257803069
+    },
+    {
+      "freshness": "31\u201390",
+      "n": 51,
+      "declines": 28,
+      "rate_reportable": 0.5490196078
+    },
+    {
+      "freshness": "91\u2013180",
+      "n": 1218,
+      "declines": 568,
+      "rate_reportable": 0.4663382594
+    },
+    {
+      "freshness": "181+",
+      "n": 47,
+      "declines": 30,
+      "rate_reportable": 0.6382978723
+    }
+  ],
+  "cost_scenario": [
+    {
+      "method": "ML-07 frozen rule",
+      "reviews": 50,
+      "assumed_hours": 12.5,
+      "assumed_review_cost_usd": 250.0,
+      "observed_proxy_hits": 16,
+      "assumed_cost_per_proxy_hit_usd": 15.625
+    },
+    {
+      "method": "Logistic Regression",
+      "reviews": 50,
+      "assumed_hours": 12.5,
+      "assumed_review_cost_usd": 250.0,
+      "observed_proxy_hits": 35,
+      "assumed_cost_per_proxy_hit_usd": 7.1428571429
+    },
+    {
+      "method": "Random Forest",
+      "reviews": 50,
+      "assumed_hours": 12.5,
+      "assumed_review_cost_usd": 250.0,
+      "observed_proxy_hits": 36,
+      "assumed_cost_per_proxy_hit_usd": 6.9444444444
+    }
+  ],
+  "monitoring": "Proposed thresholds only",
+  "limitations": "Retrospective reused holdout; no causal uplift or prospective validation. Export-time context only for review actions.",
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3"
+  }
+}
